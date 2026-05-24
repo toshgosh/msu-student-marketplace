@@ -1,0 +1,27 @@
+# 🍏 Maseno University (MSU) Student Marketplace Monolith
+
+An enterprise-grade, zero-configuration single-file fullstack Node.js marketplace tailored specifically for Android development workflows inside the **Termux CLI** and edited natively through **Acode**.
+
+## 🧠 Core Engineering Architecture Decisions
+
+### 1. The Shared Folder Native File-System Hack
+Android’s internal public shared folders (`/sdcard` mapped via `~/storage/shared/`) are formatted using file-systems that completely block standard Linux permission matrices and symbolic links. Trying to compile native binary dependencies like `sqlite3` or native system libraries like `bcrypt` for password hashing inside a shared directory drops major unrecoverable compilation faults. 
+* **The Solution:** This application isolates its persistence engine entirely within a custom managed JSON stream layer (`marketplace.json`) operated by standard built-in `fs` system operations. 
+* **The Hashing Solution:** Replaced heavy binary encryption suites with Node's native internal cryptographic architecture (`crypto.createHash('sha256')`). This creates zero-dependency secure password validation loops that compile seamlessly on Android storage layers.
+
+### 2. High-Performance Client-Side Media Compiler
+File upload directories are heavily restricted and scale storage profiles unsafely inside portable mobile containers.
+* **The Solution:** The listing module uses an inline image upload interface linked to HTML5 FileReader pipelines. When a user captures or opens an asset photo from their mobile gallery, the script parses and updates the asset into an optimized Base64 string stream saved right into the matching database block.
+
+### 3. Safaricom M-Pesa Daraja STK Push Core Simulation
+Live Daraja sandboxes require static external public web routing loops and credentials that break frequently in local offline hosting spaces inside Termux.
+* **The Solution:** Re-engineered an advanced standalone mobile terminal user interface simulation overlay. When a user requests a listing visibility boost for **20 KSh**, the server intercepts the callback state, shifts rendering flags to showcase an M-Pesa SIM prompt, models verification handshakes, and grants an automated **Premium Listing Tier Status Flag** mapping the item permanently over basic feeds.
+
+---
+
+## 🛠️ Step-by-Step Command Execution Line
+
+### 1. Initialize dependencies inside Termux
+Make sure you stand inside your public shared location inside the Termux console wrapper app environment:
+```bash
+cd ~/storage/shared/"Dev project"
